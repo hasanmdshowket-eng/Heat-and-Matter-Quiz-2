@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 Science: Heat and Matter Exam</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            background-color: #4a6fa5;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2em;
+            letter-spacing: 1px;
+        }
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .input-line {
+            border: none;
+            border-bottom: 1px solid #333;
+            background: transparent;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1em;
+            outline: none;
+            width: 200px;
+        }
+        .section {
+            background-color: white;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-size: 1.5em;
+            color: #4a6fa5;
+            border-bottom: 2px solid #4a6fa5;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .question-card {
+            background-color: #f8f9fa;
+            border-left: 5px solid #4a6fa5;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 4px;
+            transition: transform 0.2s;
+        }
+        .question-card:hover {
+            transform: translateX(5px);
+        }
+        .hint {
+            font-style: italic;
+            color: #555;
+            background-color: #e3e8ee;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 0.95em;
+            display: none; /* Hidden by default */
+        }
+        .hint-btn {
+            font-size: 0.8em;
+            color: #4a6fa5;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        .options {
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .option {
+            background: white;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .option:hover {
+            background-color: #f0f4f8;
+        }
+        .open-ended-answer {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #e9ecef;
+        }
+        .graph-container {
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px dashed #ccc;
+            background: #fff;
+            height: 200px;
+        }
+        svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        .grading-section {
+            text-align: center;
+            margin: 40px 0;
+            padding: 20px;
+            background: #e9ecef;
+            border-radius: 8px;
+        }
+        button.grade-btn {
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-family: 'Times New Roman', Times, serif;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.3s;
+        }
+        button.grade-btn:hover {
+            background-color: #3a5a80;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .download-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #4a6fa5;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid #4a6fa5;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .download-link:hover {
+            background-color: #4a6fa5;
+            color: white;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        /* Marking Styles */
+        .correct-mark { color: green; font-weight: bold; margin-left: 10px; }
+        .incorrect-mark { color: red; font-weight: bold; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Grade 7 Science: Heat and Matter</h1>
+        <p>Teacher: MD Showket Hasan | Time: 60 Minutes | Total Marks: 50</p>
+    </div>
+
+    <div class="student-info">
+        <div>Student Name: <input type="text" id="studentName" class="input-line"></div>
+        <div>Student Number: <input type="text" id="studentNumber" class="input-line"></div>
+    </div>
+
+    <!-- SECTION 1: MCQs -->
+    <div class="section">
+        <h2 class="section-title">Section 1: Multiple Choice (25 Marks)</h2>
+        <p><em>Select the best answer. Hover to reveal hints.</em></p>
+
+        <!-- Q1 -->
+        <div class="question-card" id="card-q1">
+            <p><strong>1.</strong> Which of the following best defines "Temperature"?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q1" value="a"> A) Total energy of particles</label>
+                <label class="option"><input type="radio" name="q1" value="b"> B) Average kinetic energy of particles</label>
+                <label class="option"><input type="radio" name="q1" value="c"> C) Transfer of energy</label>
+                <label class="option"><input type="radio" name="q1" value="d"> D) Heat stored in vacuum</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h1')">💡 Show Hint</div>
+            <div class="hint" id="h1">Think about speed vs quantity.</div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-card" id="card-q2">
+            <p><strong>2.</strong> Conduction works best in solids because:</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q2" value="a"> A) Particles are far apart</label>
+                <label class="option"><input type="radio" name="q2" value="b"> B) Particles are tightly packed</label>
+                <label class="option"><input type="radio" name="q2" value="c"> C) Solids are transparent</label>
+                <label class="option"><input type="radio" name="q2" value="d"> D) Solids have low density</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h2')">💡 Show Hint</div>
+            <div class="hint" id="h2">How do vibrations travel up a spoon handle?</div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-card" id="card-q3">
+            <p><strong>3.</strong> Why does the sea breeze blow towards land during the day?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q3" value="a"> A) Land heats faster, hot air rises</label>
+                <label class="option"><input type="radio" name="q3" value="b"> B) Sea heats faster</label>
+                <label class="option"><input type="radio" name="q3" value="c"> C) Sun only heats water</label>
+                <label class="option"><input type="radio" name="q3" value="d"> D) Fish push the air</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h3')">💡 Show Hint</div>
+            <div class="hint" id="h3">Hot air is less dense and rises. Where is the hot air?</div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-card" id="card-q4">
+            <p><strong>4.</strong> Which method requires NO medium (atoms) to travel?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q4" value="a"> A) Conduction</label>
+                <label class="option"><input type="radio" name="q4" value="b"> B) Convection</label>
+                <label class="option"><input type="radio" name="q4" value="c"> C) Radiation</label>
+                <label class="option"><input type="radio" name="q4" value="d"> D) Evaporation</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h4')">💡 Show Hint</div>
+            <div class="hint" id="h4">Think about the Sun's heat reaching Earth through space.</div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-card" id="card-q5">
+            <p><strong>5.</strong> Why are pot handles made of plastic?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q5" value="a"> A) Plastic is a conductor</label>
+                <label class="option"><input type="radio" name="q5" value="b"> B) Plastic is an insulator</label>
+                <label class="option"><input type="radio" name="q5" value="c"> C) It looks better</label>
+                <label class="option"><input type="radio" name="q5" value="d"> D) It is heavier</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h5')">💡 Show Hint</div>
+            <div class="hint" id="h5">You want to stop heat from burning your hand.</div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-card" id="card-q6">
+            <p><strong>6.</strong> What does latent heat energy do during melting?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q6" value="a"> A) Raises temperature</label>
+                <label class="option"><input type="radio" name="q6" value="b"> B) Is destroyed</label>
+                <label class="option"><input type="radio" name="q6" value="c"> C) Breaks bonds (Temp constant)</label>
+                <label class="option"><input type="radio" name="q6" value="d"> D) Becomes light</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h6')">💡 Show Hint</div>
+            <div class="hint" id="h6">"Hidden" energy doesn't show on the thermometer.</div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-card" id="card-q7">
+            <p><strong>7.</strong> Why are thermos interiors shiny (silvered)?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q7" value="a"> A) To look nice</label>
+                <label class="option"><input type="radio" name="q7" value="b"> B) To reflect radiation</label>
+                <label class="option"><input type="radio" name="q7" value="c"> C) To conduct heat</label>
+                <label class="option"><input type="radio" name="q7" value="d"> D) To strengthen glass</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h7')">💡 Show Hint</div>
+            <div class="hint" id="h7">Mirrors reflect light. Silver reflects heat waves.</div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-card" id="card-q8">
+            <p><strong>8.</strong> Tectonic plates move due to:</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q8" value="a"> A) Convection currents in mantle</label>
+                <label class="option"><input type="radio" name="q8" value="b"> B) Solar radiation</label>
+                <label class="option"><input type="radio" name="q8" value="c"> C) Conduction</label>
+                <label class="option"><input type="radio" name="q8" value="d"> D) Wind</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h8')">💡 Show Hint</div>
+            <div class="hint" id="h8">Hot magma rises, cools, and sinks.</div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-card" id="card-q9">
+            <p><strong>9.</strong> The absolute rule of heat flow is:</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q9" value="a"> A) Cold to Hot</label>
+                <label class="option"><input type="radio" name="q9" value="b"> B) Hot to Cold</label>
+                <label class="option"><input type="radio" name="q9" value="c"> C) Random</label>
+                <label class="option"><input type="radio" name="q9" value="d"> D) Only in vacuum</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h9')">💡 Show Hint</div>
+            <div class="hint" id="h9">Does coffee get hotter or colder on the table?</div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-card" id="card-q10">
+            <p><strong>10.</strong> Why does water take longer to boil than oil?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q10" value="a"> A) Water is a liquid</label>
+                <label class="option"><input type="radio" name="q10" value="b"> B) High Specific Heat Capacity</label>
+                <label class="option"><input type="radio" name="q10" value="c"> C) Oil is thicker</label>
+                <label class="option"><input type="radio" name="q10" value="d"> D) Water is clear</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h10')">💡 Show Hint</div>
+            <div class="hint" id="h10">Water is "stubborn" about changing temperature.</div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question-card" id="card-q11">
+            <p><strong>11.</strong> What defines "Thermal Equilibrium"?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q11" value="a"> A) One hot, one cold</label>
+                <label class="option"><input type="radio" name="q11" value="b"> B) Heat flowing fast</label>
+                <label class="option"><input type="radio" name="q11" value="c"> C) Same temperature reached</label>
+                <label class="option"><input type="radio" name="q11" value="d"> D) Both at 0°C</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h11')">💡 Show Hint</div>
+            <div class="hint" id="h11">Balance.</div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question-card" id="card-q12">
+            <p><strong>12.</strong> Why avoid putting hot soup in the fridge?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q12" value="a"> A) Melts shelves</label>
+                <label class="option"><input type="radio" name="q12" value="b"> B) Disrupts equilibrium, overworks fridge</label>
+                <label class="option"><input type="radio" name="q12" value="c"> C) Freezes instantly</label>
+                <label class="option"><input type="radio" name="q12" value="d"> D) Creates convection</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h12')">💡 Show Hint</div>
+            <div class="hint" id="h12">It warms up the air inside, making the motor work harder.</div>
+        </div>
+
+        <!-- Q13 (Data) -->
+        <div class="question-card" id="card-q13">
+            <p><strong>13.</strong> Based on the table, which material heats up the FASTEST?</p>
+            <table>
+                <tr><th>Material</th><th>Specific Heat (c)</th></tr>
+                <tr><td>Water</td><td>4200</td></tr>
+                <tr><td>Aluminum</td><td>900</td></tr>
+                <tr><td>Iron</td><td>450</td></tr>
+                <tr><td>Lead</td><td>130</td></tr>
+            </table>
+            <div class="options">
+                <label class="option"><input type="radio" name="q13" value="a"> A) Water</label>
+                <label class="option"><input type="radio" name="q13" value="b"> B) Aluminum</label>
+                <label class="option"><input type="radio" name="q13" value="c"> C) Iron</label>
+                <label class="option"><input type="radio" name="q13" value="d"> D) Lead</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h13')">💡 Show Hint</div>
+            <div class="hint" id="h13">Lower specific heat = Easier to heat up.</div>
+        </div>
+
+        <!-- Q14 (Math) -->
+        <div class="question-card" id="card-q14">
+            <p><strong>14.</strong> Calculate energy to heat 2kg water by 10°C (c=4200).</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q14" value="a"> A) 8,400 J</label>
+                <label class="option"><input type="radio" name="q14" value="b"> B) 42,000 J</label>
+                <label class="option"><input type="radio" name="q14" value="c"> C) 84,000 J</label>
+                <label class="option"><input type="radio" name="q14" value="d"> D) 4,200 J</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h14')">💡 Show Hint</div>
+            <div class="hint" id="h14">Q = mcΔt. (2 * 4200 * 10)</div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="question-card" id="card-q15">
+            <p><strong>15.</strong> Why is water used in car radiators?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q15" value="a"> A) Cheap</label>
+                <label class="option"><input type="radio" name="q15" value="b"> B) Absorbs high heat (High c)</label>
+                <label class="option"><input type="radio" name="q15" value="c"> C) Conducts fast</label>
+                <label class="option"><input type="radio" name="q15" value="d"> D) Heavy</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h15')">💡 Show Hint</div>
+            <div class="hint" id="h15">It acts as a heat sponge.</div>
+        </div>
+
+        <!-- Q16 (Graph) -->
+        <div class="question-card" id="card-q16">
+            <p><strong>16.</strong> In the graph below, which section represents Melting?</p>
+            <div class="graph-container" style="height:150px">
+                <svg viewBox="0 0 300 150">
+                    <line x1="30" y1="130" x2="280" y2="130" stroke="#333" stroke-width="2"/>
+                    <line x1="30" y1="130" x2="30" y2="20" stroke="#333" stroke-width="2"/>
+                    <polyline points="30,130 80,80 150,80 200,20" fill="none" stroke="blue" stroke-width="3"/>
+                    <text x="40" y="110" font-size="10">A</text>
+                    <text x="110" y="70" font-size="10">B (Flat)</text>
+                    <text x="170" y="40" font-size="10">C</text>
+                </svg>
+            </div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q16" value="a"> A) Section A</label>
+                <label class="option"><input type="radio" name="q16" value="b"> B) Section B</label>
+                <label class="option"><input type="radio" name="q16" value="c"> C) Section C</label>
+                <label class="option"><input type="radio" name="q16" value="d"> D) None</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h16')">💡 Show Hint</div>
+            <div class="hint" id="h16">Melting happens at constant temperature (flat line).</div>
+        </div>
+
+        <!-- Q17 -->
+        <div class="question-card" id="card-q17">
+            <p><strong>17.</strong> What is happening to particles in Section C (after melting, before boiling)?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q17" value="a"> A) Breaking bonds</label>
+                <label class="option"><input type="radio" name="q17" value="b"> B) Vibrating in place</label>
+                <label class="option"><input type="radio" name="q17" value="c"> C) Moving freely and speeding up</label>
+                <label class="option"><input type="radio" name="q17" value="d"> D) Flying apart</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h17')">💡 Show Hint</div>
+            <div class="hint" id="h17">It is liquid water heating up.</div>
+        </div>
+
+        <!-- Q18 -->
+        <div class="question-card" id="card-q18">
+            <p><strong>18.</strong> Energy to melt 2kg of ice (L = 334,000)?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q18" value="a"> A) 167,000 J</label>
+                <label class="option"><input type="radio" name="q18" value="b"> B) 334,000 J</label>
+                <label class="option"><input type="radio" name="q18" value="c"> C) 668,000 J</label>
+                <label class="option"><input type="radio" name="q18" value="d"> D) 1M J</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h18')">💡 Show Hint</div>
+            <div class="hint" id="h18">Q = mL. (2 * 334,000)</div>
+        </div>
+
+        <!-- Q19 -->
+        <div class="question-card" id="card-q19">
+            <p><strong>19.</strong> Mix 1kg water at 80°C with 1kg water at 20°C. Final temp?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q19" value="a"> A) 100°C</label>
+                <label class="option"><input type="radio" name="q19" value="b"> B) 60°C</label>
+                <label class="option"><input type="radio" name="q19" value="c"> C) 50°C</label>
+                <label class="option"><input type="radio" name="q19" value="d"> D) 40°C</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h19')">💡 Show Hint</div>
+            <div class="hint" id="h19">Equal mass = Exact midpoint.</div>
+        </div>
+
+        <!-- Q20 -->
+        <div class="question-card" id="card-q20">
+            <p><strong>20.</strong> Why did the temperature stop rising at 0°C in the simulation?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q20" value="a"> A) Simulation broken</label>
+                <label class="option"><input type="radio" name="q20" value="b"> B) Thermometer froze</label>
+                <label class="option"><input type="radio" name="q20" value="c"> C) Phase change (Latent heat)</label>
+                <label class="option"><input type="radio" name="q20" value="d"> D) Heat escaped</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h20')">💡 Show Hint</div>
+            <div class="hint" id="h20">The energy was busy breaking bonds.</div>
+        </div>
+
+        <!-- Q21 -->
+        <div class="question-card" id="card-q21">
+            <p><strong>21.</strong> If heat lost is 500J, how much is heat gained?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q21" value="a"> A) < 500</label>
+                <label class="option"><input type="radio" name="q21" value="b"> B) > 500</label>
+                <label class="option"><input type="radio" name="q21" value="c"> C) Exactly 500J</label>
+                <label class="option"><input type="radio" name="q21" value="d"> D) 0</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h21')">💡 Show Hint</div>
+            <div class="hint" id="h21">Conservation of Energy.</div>
+        </div>
+
+        <!-- Q22 -->
+        <div class="question-card" id="card-q22">
+            <p><strong>22.</strong> Which item uses Convection?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q22" value="a"> A) Blanket</label>
+                <label class="option"><input type="radio" name="q22" value="b"> B) Room Radiator (Heater)</label>
+                <label class="option"><input type="radio" name="q22" value="c"> C) Frying pan</label>
+                <label class="option"><input type="radio" name="q22" value="d"> D) Laser</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h22')">💡 Show Hint</div>
+            <div class="hint" id="h22">It heats air, which rises and circulates.</div>
+        </div>
+
+        <!-- Q23 -->
+        <div class="question-card" id="card-q23">
+            <p><strong>23.</strong> Why does tile feel colder than rug?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q23" value="a"> A) Tile is colder</label>
+                <label class="option"><input type="radio" name="q23" value="b"> B) Tile conducts heat away faster</label>
+                <label class="option"><input type="radio" name="q23" value="c"> C) Rug heats you</label>
+                <label class="option"><input type="radio" name="q23" value="d"> D) Tile is wet</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h23')">💡 Show Hint</div>
+            <div class="hint" id="h23">Tile is a conductor; Rug is an insulator.</div>
+        </div>
+
+        <!-- Q24 -->
+        <div class="question-card" id="card-q24">
+            <p><strong>24.</strong> Specific Heat Capacity of 4200 means:</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q24" value="a"> A) 4200J to boil</label>
+                <label class="option"><input type="radio" name="q24" value="b"> B) 4200J to raise 1kg by 1 degree</label>
+                <label class="option"><input type="radio" name="q24" value="c"> C) Weight</label>
+                <label class="option"><input type="radio" name="q24" value="d"> D) Temp</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h24')">💡 Show Hint</div>
+            <div class="hint" id="h24">Joules per Kg per Degree.</div>
+        </div>
+
+        <!-- Q25 -->
+        <div class="question-card" id="card-q25">
+            <p><strong>25.</strong> If Q=1000, m=1, c=100, what is Δt?</p>
+            <div class="options">
+                <label class="option"><input type="radio" name="q25" value="a"> A) 100</label>
+                <label class="option"><input type="radio" name="q25" value="b"> B) 1</label>
+                <label class="option"><input type="radio" name="q25" value="c"> C) 10</label>
+                <label class="option"><input type="radio" name="q25" value="d"> D) 0.1</label>
+            </div>
+            <div class="hint-btn" onclick="toggleHint('h25')">💡 Show Hint</div>
+            <div class="hint" id="h25">1000 / (1 * 100).</div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: OPEN ENDED -->
+    <div class="section">
+        <h2 class="section-title">Section 2: Open-Ended Questions (25 Marks)</h2>
+        
+        <!-- OE1 -->
+        <div class="question-card" id="card-oe1">
+            <p><strong>1. Comparative Heating:</strong> Use the table from Q13. Why does sand (c=830) burn your feet while water (c=4200) feels cool on the same day?</p>
+            <input type="text" class="open-ended-answer" id="oe1" placeholder="Type answer...">
+            <div class="hint-btn" onclick="toggleHint('hoe1')">💡 Show Hint</div>
+            <div class="hint" id="hoe1">Compare the numbers. Lower means heats faster.</div>
+        </div>
+
+        <!-- OE2 -->
+        <div class="question-card" id="card-oe2">
+            <p><strong>2. Thermos Design:</strong> Which two types of heat transfer does the VACUUM layer stop?</p>
+            <input type="text" class="open-ended-answer" id="oe2" placeholder="Type answer...">
+            <div class="hint-btn" onclick="toggleHint('hoe2')">💡 Show Hint</div>
+            <div class="hint" id="hoe2">No atoms in a vacuum means no...</div>
+        </div>
+
+        <!-- OE3 -->
+        <div class="question-card" id="card-oe3">
+            <p><strong>3. Melting Math:</strong> Calculate energy to melt 0.5kg Gold (L = 63,000).</p>
+            <input type="text" class="open-ended-answer" id="oe3" placeholder="Type answer...">
+            <div class="hint-btn" onclick="toggleHint('hoe3')">💡 Show Hint</div>
+            <div class="hint" id="hoe3">0.5 * 63,000.</div>
+        </div>
+
+        <!-- OE4 -->
+        <div class="question-card" id="card-oe4">
+            <p><strong>4. Convection:</strong> Describe the movement of soup in a pot using: Density, Rise, Sink.</p>
+            <input type="text" class="open-ended-answer" id="oe4" placeholder="Type answer...">
+            <div class="hint-btn" onclick="toggleHint('hoe4')">💡 Show Hint</div>
+            <div class="hint" id="hoe4">Hot soup becomes less dense and...</div>
+        </div>
+
+        <!-- OE5 -->
+        <div class="question-card" id="card-oe5">
+            <p><strong>5. Graph Analysis:</strong> Line A is steep. Line B is gentle. Which is Water (c=4200) vs Oil (c=2000)?</p>
+            <input type="text" class="open-ended-answer" id="oe5" placeholder="Type answer...">
+            <div class="hint-btn" onclick="toggleHint('hoe5')">💡 Show Hint</div>
+            <div class="hint" id="hoe5">Water is stubborn (slow temp change).</div>
+        </div>
+
+        <!-- OE6 -->
+        <div class="question-card" id="card-oe6">
+            <p><strong>6. Equilibrium:</strong> Mix 2kg Hot Iron with 2kg Cool Water. Is final temp closer to Iron or Water?</p>
+            <input type="text" class="open-ended-answer" id="oe6" placeholder="Type answer...">
+            <div class="hint-btn" onclick="toggleHint('hoe6')">💡 Show Hint</div>
+            <div class="hint" id="hoe6">Water has much higher Capacity. It wins.</div>
+        </div>
+
+        <!-- OE7 -->
+        <div class="question-card" id="card-oe7">
+            <p><strong>7. Radiation:</strong> Why do firefighters wear shiny suits?</p>
+            <input type="text" class="open-ended-answer" id="oe7" placeholder="Type answer...">
+            <div class="hint-btn" onclick="toggleHint('hoe7')">💡 Show Hint</div>
+            <div class="hint" id="hoe7">Reflection.</div>
+        </div>
+
+        <!-- OE8 -->
+        <div class="question-card" id="card-oe8">
+            <p><strong>8. Cooling Curve:</strong> A cooling graph goes flat at 55°C. What is happening?</p>
+            <input type="text" class="open-ended-answer" id="oe8" placeholder="Type answer...">
+            <div class="hint-btn" onclick="toggleHint('hoe8')">💡 Show Hint</div>
+            <div class="hint" id="hoe8">Phase change (Freezing).</div>
+        </div>
+
+        <!-- OE9 -->
+        <div class="question-card" id="card-oe9">
+            <p><strong>9. Boiling vs Evaporation:</strong> Where do the bubbles form?</p>
+            <input type="text" class="open-ended-answer" id="oe9" placeholder="Type answer...">
+            <div class="hint-btn" onclick="toggleHint('hoe9')">💡 Show Hint</div>
+            <div class="hint" id="hoe9">Boiling is everywhere; Evaporation is surface only.</div>
+        </div>
+
+        <!-- OE10 -->
+        <div class="question-card" id="card-oe10">
+            <p><strong>10. Golden Rule:</strong> If rock loses 500J, how much does air gain?</p>
+            <input type="text" class="open-ended-answer" id="oe10" placeholder="Type answer...">
+            <div class="hint-btn" onclick="toggleHint('hoe10')">💡 Show Hint</div>
+            <div class="hint" id="hoe10">Exact match.</div>
+        </div>
+    </div>
+
+    <div class="grading-section">
+        <button class="grade-btn" onclick="gradeExam()">Submit & Grade Exam</button>
+        <p id="result" class="result"></p>
+        <div style="text-align: center;">
+            <a onclick="downloadReport()" id="dl-btn" class="download-link" style="display:none;">📄 Download Grading Report (.txt)</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Grade 7 Science - Heat and Matter Examination</p>
+    </div>
+</div>
+
+<script>
+    // --- DATA ---
+    const mcqAnswers = {
+        q1: 'b', q2: 'b', q3: 'a', q4: 'c', q5: 'b',
+        q6: 'c', q7: 'b', q8: 'a', q9: 'b', q10: 'b',
+        q11: 'c', q12: 'b', q13: 'd', q14: 'c', q15: 'b',
+        q16: 'b', q17: 'c', q18: 'c', q19: 'c', q20: 'c',
+        q21: 'c', q22: 'b', q23: 'b', q24: 'b', q25: 'c'
+    };
+
+    const oeKeywords = {
+        oe1: ['sand', 'lower', 'specific', 'heat'],
+        oe2: ['conduction', 'convection'],
+        oe3: ['31500', '31,500'],
+        oe4: ['density', 'rise', 'sink'],
+        oe5: ['gentle', 'slow', 'water'],
+        oe6: ['water', 'closer', '20'],
+        oe7: ['reflect', 'radiation'],
+        oe8: ['freezing', 'solidifying', 'phase'],
+        oe9: ['surface', 'throughout'],
+        oe10: ['500']
+    };
+
+    // --- LOGIC ---
+    function toggleHint(id) {
+        const h = document.getElementById(id);
+        h.style.display = (h.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function gradeExam() {
+        let score = 0;
+        let total = 35; // 25 MCQ + 10 OE
+        
+        // Grade MCQs
+        for(let i=1; i<=25; i++) {
+            const q = 'q'+i;
+            const card = document.getElementById('card-'+q);
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            
+            // Reset style
+            const existingMark = card.querySelector('.mark-icon');
+            if(existingMark) existingMark.remove();
+
+            if(selected && selected.value === mcqAnswers[q]) {
+                score++;
+                card.innerHTML += `<span class="mark-icon correct-mark">✓ Correct</span>`;
+            } else {
+                card.innerHTML += `<span class="mark-icon incorrect-mark">✗ Incorrect</span>`;
+            }
+        }
+
+        // Grade Open Ended (Simple keyword check)
+        for(let i=1; i<=10; i++) {
+            const q = 'oe'+i;
+            const card = document.getElementById('card-'+q);
+            const input = document.getElementById(q).value.toLowerCase();
+            const keywords = oeKeywords[q];
+            
+            const existingMark = card.querySelector('.mark-icon');
+            if(existingMark) existingMark.remove();
+
+            // Check if any keyword matches
+            const isCorrect = keywords.some(k => input.includes(k));
+            
+            if(isCorrect) {
+                score++;
+                card.innerHTML += `<span class="mark-icon correct-mark">✓ (Key concept found)</span>`;
+            } else {
+                card.innerHTML += `<span class="mark-icon incorrect-mark">✗ (Review answer)</span>`;
+            }
+        }
+
+        // Show result
+        const percentage = Math.round((score / total) * 100);
+        document.getElementById('result').innerText = `Total Score: ${score} / ${total} (${percentage}%)`;
+        document.getElementById('dl-btn').style.display = 'inline-block';
+        
+        // Scroll to bottom
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function downloadReport() {
+        const name = document.getElementById('studentName').value || "Student";
+        const resultText = document.getElementById('result').innerText || "Not Graded";
+        
+        // Gather answers for report
+        let report = `GRADE 7 SCIENCE EXAM REPORT\n`;
+        report += `----------------------------\n`;
+        report += `Name: ${name}\n`;
+        report += `Result: ${resultText}\n\n`;
+        report += `DETAILED BREAKDOWN:\n`;
+        
+        // MCQs
+        for(let i=1; i<=25; i++) {
+            const q = 'q'+i;
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            const val = selected ? selected.value : "None";
+            const correct = (val === mcqAnswers[q]) ? "CORRECT" : `WRONG (Ans: ${mcqAnswers[q].toUpperCase()})`;
+            report += `Q${i}: ${val.toUpperCase()} - ${correct}\n`;
+        }
+
+        // OE
+        report += `\nOPEN ENDED SUMMARY:\n`;
+        for(let i=1; i<=10; i++) {
+            const input = document.getElementById('oe'+i).value;
+            report += `Q${i}: ${input}\n`;
+        }
+
+        // Blob creation
+        const blob = new Blob([report], { type: "text/plain" });
+        const url = URL.createObjectURL(blob);
+        
+        // Trigger download
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${name}_Science_Report.txt`;
+        document.body.appendChild(a);
+        a.click();
+        
+        // Cleanup
+        setTimeout(() => {
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }, 0);
+    }
+</script>
+
+</body>
+</html>
